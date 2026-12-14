@@ -1,7 +1,7 @@
 // pages/api/proposalData.js
 
 import { NextApiRequest, NextApiResponse } from 'next';
-import nodemailer from 'nodemailer';
+import nodemailer, { type SendMailOptions } from 'nodemailer';
 import { EmailBody } from './../../pages/contact-us';
 
 const sendEmail = async ({
@@ -24,7 +24,7 @@ const sendEmail = async ({
       disableUrlAccess: true,
     });
 
-    const mailOptions: nodemailer.SendMailOptions = {
+    const mailOptions: SendMailOptions = {
       from: process.env.MAIL_FROM,
       to: 'mauro@abacus-adv.com',
       subject: 'Abacus Contact - ' + name,
